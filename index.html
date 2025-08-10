@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kanye & Diddy Photo Cycler</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #111;
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: #eee;
+      flex-direction: column;
+    }
+    img {
+      max-width: 80vw;
+      max-height: 80vh;
+      cursor: pointer;
+      border-radius: 10px;
+      box-shadow: 0 0 20px #333;
+      transition: transform 0.3s ease;
+    }
+    img:hover {
+      transform: scale(1.05);
+    }
+    p {
+      margin-top: 1rem;
+      font-size: 1.2rem;
+    }
+  </style>
+</head>
+<body>
+  <img id="photo" src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Kanye_West_by_Gage_Skidmore_2.jpg" alt="Kanye West" />
+  <p>Click on the photo to cycle between Kanye and Diddy</p>
+
+  <script>
+    const photos = [
+      {
+        src: "https://upload.wikimedia.org/wikipedia/commons/5/5e/Kanye_West_by_Gage_Skidmore_2.jpg",
+        alt: "Kanye West"
+      },
+      {
+        src: "https://upload.wikimedia.org/wikipedia/commons/2/25/Sean_Combs_2011_Shankbone_2.JPG",
+        alt: "Diddy"
+      }
+    ];
+
+    let currentIndex = 0;
+    const imgElement = document.getElementById("photo");
+
+    imgElement.addEventListener("click", () => {
+      currentIndex = (currentIndex + 1) % photos.length;
+      imgElement.src = photos[currentIndex].src;
+      imgElement.alt = photos[currentIndex].alt;
+    });
+  </script>
+</body>
+</html>
